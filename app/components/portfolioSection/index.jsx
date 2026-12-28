@@ -1,0 +1,63 @@
+const projects = [
+  {
+    title: "Digital Marketing Agency Website",
+    image:
+      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=85",
+  },
+  {
+    title: "Digital Marketing Agency Website",
+    image:
+      "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=900&q=85",
+  },
+  {
+    title: "Digital Marketing Agency Website",
+    image:
+      "https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=900&q=85",
+  },
+  {
+    title: "Digital Marketing Agency Website",
+    image:
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=85",
+  },
+];
+
+export default function PortfolioSection() {
+  return (
+    <section id="portfolio" className="bg-[#fffff] py-16 sm:py-18">
+      <div className="mx-auto container px-4 lg:px-12 2xl:px-[88px]">
+        <p className="text-[18px] font-medium uppercase text-[#20B15A] sm:text-[20px]">
+          Our Portfolio
+        </p>
+        <h2 className="mt-3 max-w-[620px] text-[36px] font-semibold leading-[1.25] sm:text-[30px] lg:text-[30px]">
+          We provide the Perfect Solution
+          <br className="hidden sm:block" /> to your business growth
+        </h2>
+
+        <div className="mt-12 grid gap-x-8 gap-y-12 md:grid-cols-2 lg:mt-16">
+          {projects.map((project, index) => (
+            <article
+              key={`${project.title}-${index}`}
+              className="group min-w-0"
+            >
+              <div className="h-[230px] overflow-hidden rounded-t-[24px] bg-white sm:h-[280px] lg:h-[330px]">
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+              </div>
+              <h3 className="mt-5 text-[20px] font-semibold sm:text-[22px]">
+                {project.title}
+              </h3>
+              <p className="mt-3 max-w-[520px] text-[13px] leading-6 text-black/70 sm:text-[15px]">
+                This is a website for a client who wants to achieve their goals
+                and meet their users&apos; needs. It is made with modern
+                technology and a clean, responsive interface.
+              </p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

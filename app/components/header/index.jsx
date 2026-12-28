@@ -30,7 +30,7 @@ export default function Header() {
           : "border-b border-transparent bg-transparent"
       }`}
     >
-      <nav className="mx-auto flex h-[92px] container px-2 lg-px-12 2xl:px-22 items-center justify-between">
+      <nav className="mx-auto flex h-[92px] container px-2 lg:px-12 2xl:px-22 items-center justify-between">
         <a href="#" className="text-[19px] font-extrabold tracking-tight">
           Design<span className="text-[#20B15A]">AGENCY</span>
         </a>

@@ -1,5 +1,4 @@
 import React from "react";
-import { FaChartLine, FaRegHeart, FaBriefcase } from "react-icons/fa";
 import LogoSwiper from "./LogoSwiper";
 
 const HeroSection = () => {

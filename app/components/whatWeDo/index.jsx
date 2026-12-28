@@ -1,32 +1,32 @@
 import React from "react";
-import { FaChartLine, FaRegHeart, FaBriefcase } from "react-icons/fa";
+import { FiGlobe, FiShoppingCart, FiTool } from "react-icons/fi";
 
 const services = [
   {
     title: "Business websites",
     description: "Page plan, responsive design, core pages, contact form and basic SEO setup.",
-    icon: FaChartLine,
+    icon: FiGlobe,
   },
   {
     title: "E-commerce setup",
     description: "We help you set up and optimize your online store for maximum sales and customer satisfaction.",
-    icon: FaRegHeart,
+    icon: FiShoppingCart,
   },
   {
     title: "Redesign and maintenance",
     description: "Refresh layouts, update website content, fix issues and provide regular backups and reliable maintenance.",
-    icon: FaBriefcase,
+    icon: FiTool,
   },
 ];
 
 const WhatWeDo = () => {
   return (
-    <section id="services" className="bg-white py-16 sm:py-20 lg:py-24">
+    <section id="services" className="bg-white py-16 sm:py-20 ">
       <div className="mx-auto container px-4 lg:px-12 2xl:px-[88px]">
         <p className="text-[18px] font-medium uppercase text-[#20B15A] sm:text-[20px]">
           What We Do
         </p>
-        <h2 className="mt-3 max-w-[620px] text-[36px] font-semibold leading-[1.25] sm:text-[42px] lg:text-[30px]">
+        <h2 className="mt-3 max-w-[620px] text-[36px] font-semibold leading-[1.25] sm:text-[30px] lg:text-[30px]">
           We provide the Perfect Solution
           <br className="hidden sm:block" /> to your business growth
         </h2>
@@ -38,7 +38,7 @@ const WhatWeDo = () => {
             return (
               <article
                 key={service.title}
-                className={`flex flex-col rounded-2xl border border-black/[0.04] p-8 transition-shadow duration-300 hover:shadow-[0_10px_40px_rgba(0,0,0,0.12)] ${
+                className={`group flex flex-col rounded-2xl border border-black/[0.04] p-8 transition-shadow duration-300 hover:shadow-[0_10px_40px_rgba(0,0,0,0.12)] ${
                   index === 2 ? "md:col-span-2 lg:col-span-1" : ""
                 }`}
               >
@@ -53,7 +53,7 @@ const WhatWeDo = () => {
                 </p>
                 <a
                   href="#"
-                  className="mt-10 flex items-center gap-4 rounded-xl w-fit px-6 py-4 text-[18px] font-medium transition-colors hover:bg-[#D7F5DC]"
+                  className="mt-10 flex w-fit items-center gap-4 rounded-xl px-6 py-4 text-[18px] font-medium transition-colors group-hover:bg-[#D7F5DC]"
                 >
                   Learn More
                   <span className="text-[24px]" aria-hidden="true">
