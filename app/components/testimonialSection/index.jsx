@@ -45,14 +45,14 @@ export default function TestimonialSection() {
   const swiperRef = useRef(null);
 
   return (
-    <section className="bg-white py-16 sm:py-18">
+    <section className="bg-white py-12 sm:py-16 lg:py-18">
       <div className="mx-auto container px-4 lg:px-12 2xl:px-[88px]">
         <div className="flex items-end justify-between gap-6">
           <div>
             <p className="text-[18px] font-medium uppercase text-[#20B15A] sm:text-[20px]">
               Testimonials
             </p>
-            <h2 className="mt-3 max-w-[520px] text-[30px] font-semibold leading-[1.25] sm:text-[30px] lg:text-[30px]">
+            <h2 className="mt-3 max-w-[520px] text-[26px] font-semibold leading-[1.25] sm:text-[32px] lg:text-[30px]">
               See What Our Customer
               <br className="hidden sm:block" /> Say About Us
             </h2>
@@ -93,7 +93,7 @@ export default function TestimonialSection() {
             1024: { slidesPerView: 2.25, spaceBetween: 30 },
             1280: { slidesPerView: 2.6, spaceBetween: 32 },
           }}
-          className="mt-10 sm:mt-14 "
+          className="mt-8 sm:mt-10 lg:mt-14"
         >
           {testimonials.map((testimonial) => (
             <SwiperSlide key={testimonial.name} className="p-1">

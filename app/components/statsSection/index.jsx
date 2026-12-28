@@ -84,7 +84,7 @@ export default function StatsSection() {
   return (
     <section
       ref={sectionRef}
-      className="bg-[#F8FFF9] py-8 sm:py-16 lg:py-18"
+      className="bg-[#F8FFF9] py-12 sm:py-16 lg:py-18"
       aria-label="Agency achievements"
     >
       <div className="mx-auto container px-4 lg:px-12 2xl:px-[88px]">

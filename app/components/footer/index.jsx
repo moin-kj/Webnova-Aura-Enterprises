@@ -27,7 +27,7 @@ export default function Footer() {
       <div className="absolute -right-28 -top-28 h-80 w-80 rounded-full border-[48px] border-white/10" />
       <div className="absolute -bottom-32 left-[42%] h-64 w-64 rounded-full bg-black/[0.035]" />
 
-      <div className="relative mx-auto container px-4 py-16 lg:px-12 2xl:px-[88px] lg:py-20">
+      <div className="relative mx-auto container px-4 py-12 sm:py-16 lg:px-12 2xl:px-[88px] lg:py-20">
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_0.7fr_1fr]">
           <div>
             <a href="#" className="text-[24px] font-extrabold tracking-tight">

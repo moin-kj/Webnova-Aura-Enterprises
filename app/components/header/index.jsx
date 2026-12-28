@@ -5,6 +5,16 @@ import { useEffect, useState } from "react";
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [menuClosing, setMenuClosing] = useState(false);
+
+  const closeMenu = () => {
+    if (!menuOpen || menuClosing) return;
+    setMenuClosing(true);
+    window.setTimeout(() => {
+      setMenuOpen(false);
+      setMenuClosing(false);
+    }, 280);
+  };
 
   useEffect(() => {
     const updateHeader = () => setScrolled(window.scrollY > 20);
@@ -12,6 +22,13 @@ export default function Header() {
     window.addEventListener("scroll", updateHeader, { passive: true });
     return () => window.removeEventListener("scroll", updateHeader);
   }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
 
   const links = [
     ["Home", "#services"],
@@ -30,12 +47,12 @@ export default function Header() {
           : "border-b border-transparent bg-transparent"
       }`}
     >
-      <nav className="mx-auto flex h-[92px] container px-2 lg:px-12 2xl:px-22 items-center justify-between">
+      <nav className="mx-auto flex h-[92px] container px-4 lg:px-12 2xl:px-22 items-center justify-between">
         <a href="#" className="text-[19px] font-extrabold tracking-tight">
           Design<span className="text-[#20B15A]">AGENCY</span>
         </a>
 
-        <div className="hidden items-center gap-10 text-[13px] font-semibold md:flex">
+        <div className="hidden items-center gap-10 text-[13px] font-semibold lg:flex">
           {links.map(([label, href]) => (
             <a
               key={label}
@@ -51,12 +68,7 @@ export default function Header() {
               )}
             </a>
           ))}
-          {/* <a
-            href="#login"
-            className="rounded-lg border border-[#20B15A] px-5 py-3 text-black"
-          >
-            Login
-          </a> */}
+      
           <a
             href="#contact"
             className="rounded-2xl text-[17px] font-[500] bg-[#20B15A] px-5 py-3 text-white border border-[#20B15A] hover:bg-[#20B15A]/90 transition-colors"
@@ -69,24 +81,56 @@ export default function Header() {
           type="button"
           aria-label="Toggle navigation"
           aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((open) => !open)}
-          className="grid h-10 w-10 place-items-center rounded-lg border border-black/10 md:hidden"
+          onClick={() => (menuOpen ? closeMenu() : setMenuOpen(true))}
+          className="relative grid h-12 w-12 place-items-center overflow-hidden rounded-full border border-black/10 bg-white/70 shadow-sm backdrop-blur-md transition-colors hover:border-[#20B15A]/40 lg:hidden"
         >
-          <span className="text-xl">{menuOpen ? "×" : "☰"}</span>
+          <span className="relative h-5 w-6">
+            <span
+              className={`absolute left-0 top-1 h-[2px] w-6 rounded-full bg-black transition-all duration-300 ${
+                menuOpen ? "translate-y-[6px] rotate-45" : ""
+              }`}
+            />
+            <span
+              className={`absolute left-0 top-[9px] h-[2px] w-6 rounded-full bg-black transition-all duration-300 ${
+                menuOpen ? "scale-x-0 opacity-0" : ""
+              }`}
+            />
+            <span
+              className={`absolute left-0 top-[16px] h-[2px] w-6 rounded-full bg-black transition-all duration-300 ${
+                menuOpen ? "-translate-y-[6px] -rotate-45" : ""
+              }`}
+            />
+          </span>
         </button>
       </nav>
 
       {menuOpen && (
-        <div className="border-t border-black/5 bg-white/95 px-6 py-5 backdrop-blur-xl md:hidden">
-          <div className="mx-auto flex max-w-[1200px] flex-col gap-4 text-sm font-semibold">
-            {links.map(([label, href]) => (
-              <a key={label} href={href} onClick={() => setMenuOpen(false)}>
+        <div
+          className="fixed left-0 right-0 top-[92px] h-[calc(100dvh-92px)] overflow-y-auto bg-[#F8FFF9]/98 px-5 pb-8 pt-5 shadow-[0_20px_40px_rgba(0,0,0,0.10)] backdrop-blur-2xl lg:hidden"
+          style={{
+            animation: menuClosing
+              ? "menuFadeOut .28s cubic-bezier(.4,0,.2,1) both"
+              : "menuFade .32s cubic-bezier(.22,1,.36,1) both",
+          }}
+        >
+          <div className="mx-auto flex h-full w-full max-w-[1200px] flex-col gap-1">
+            {links.map(([label, href], index) => (
+              <a
+                key={label}
+                href={href}
+                onClick={closeMenu}
+                style={{ animationDelay: `${index * 45}ms` }}
+                className="animate-[menuLink_.35s_ease-out_both] rounded-xl px-4 py-3 text-[15px] font-semibold transition-colors hover:bg-[#D7F5DC]"
+              >
                 {label}
               </a>
             ))}
-            <a href="#login" className="text-[#20B15A]">Login</a>
-            <a href="#register" className="rounded-lg bg-[#20B15A] px-5 py-3 text-center text-white">
-              Register
+            <a
+              href="#contact"
+              onClick={closeMenu}
+              className="mt-2 rounded-xl bg-[#20B15A] px-5 py-3 text-center text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(32,177,90,0.20)] transition-colors hover:bg-[#189B4E]"
+            >
+              Contact Us
             </a>
           </div>
         </div>

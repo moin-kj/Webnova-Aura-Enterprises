@@ -21,17 +21,17 @@ const services = [
 
 const WhatWeDo = () => {
   return (
-    <section id="services" className="bg-white py-16 sm:py-20 ">
+    <section id="services" className="bg-white py-12 sm:py-16 lg:py-20">
       <div className="mx-auto container px-4 lg:px-12 2xl:px-[88px]">
         <p className="text-[18px] font-medium uppercase text-[#20B15A] sm:text-[20px]">
           What We Do
         </p>
-        <h2 className="mt-3 max-w-[620px] text-[36px] font-semibold leading-[1.25] sm:text-[30px] lg:text-[30px]">
+        <h2 className="mt-3 max-w-[620px] text-[26px] font-semibold leading-[1.25] sm:text-[32px] lg:text-[30px]">
           We provide the Perfect Solution
           <br className="hidden sm:block" /> to your business growth
         </h2>
 
-        <div className="mt-12 grid gap-12 md:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-12">
+        <div className="mt-8 grid gap-8 md:grid-cols-2 lg:mt-12 lg:grid-cols-3 lg:gap-12">
           {services.map((service, index) => {
             const Icon = service.icon;
 

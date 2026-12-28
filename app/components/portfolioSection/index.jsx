@@ -23,17 +23,17 @@ const projects = [
 
 export default function PortfolioSection() {
   return (
-    <section id="portfolio" className="bg-[#fffff] py-16 sm:py-18">
+    <section id="portfolio" className="bg-white py-12 sm:py-16 lg:py-18">
       <div className="mx-auto container px-4 lg:px-12 2xl:px-[88px]">
         <p className="text-[18px] font-medium uppercase text-[#20B15A] sm:text-[20px]">
           Our Portfolio
         </p>
-        <h2 className="mt-3 max-w-[620px] text-[36px] font-semibold leading-[1.25] sm:text-[30px] lg:text-[30px]">
+        <h2 className="mt-3 max-w-[620px] text-[26px] font-semibold leading-[1.25] sm:text-[32px] lg:text-[30px]">
           We provide the Perfect Solution
           <br className="hidden sm:block" /> to your business growth
         </h2>
 
-        <div className="mt-12 grid gap-x-8 gap-y-12 md:grid-cols-2 lg:mt-16">
+        <div className="mt-8 grid gap-x-8 gap-y-8 md:grid-cols-2 lg:mt-12 lg:gap-y-12">
           {projects.map((project, index) => (
             <article
               key={`${project.title}-${index}`}
