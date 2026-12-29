@@ -7,11 +7,11 @@ import {
 } from "react-icons/fa6";
 
 const quickLinks = [
-  { label: "Home", href: "#" },
-  { label: "About Us", href: "#about" },
-  { label: "Services", href: "#services" },
-  { label: "Portfolio", href: "#portfolio" },
-  { label: "Process & FAQ", href: "#process-faq" },
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/about" },
+  { label: "Services", href: "/services" },
+  { label: "Portfolio", href: "/portfolio" },
+  { label: "Process & FAQ", href: "/process-faq" },
 ];
 
 const socialLinks = [

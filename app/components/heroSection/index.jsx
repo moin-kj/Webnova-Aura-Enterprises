@@ -4,7 +4,7 @@ import LogoSwiper from "./LogoSwiper";
 const HeroSection = () => {
   return (
     <>
-      <section className="pb-12 bg-[#D7F5DC]">
+      <section id="home" className="pb-12 bg-[#D7F5DC]">
           <div className="pt-12 md:pt-18 lg:pt-0">
             <div className="mx-auto container px-4 lg:px-12 2xl:px-[88px] items-center gap-10 pt-16 flex flex-col justify-between lg:flex-row">
               <div className="w-full lg:w-[50%] flex flex-col items-start justify-center gap-6">

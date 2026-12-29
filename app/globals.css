@@ -20,6 +20,10 @@ body {
   margin: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 @keyframes menuDown {
   from {
     opacity: 0;

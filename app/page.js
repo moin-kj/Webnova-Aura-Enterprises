@@ -5,6 +5,7 @@ import StatsSection from "./components/statsSection";
 import PortfolioSection from "./components/portfolioSection";
 import TestimonialSection from "./components/testimonialSection";
 import SubscribeSection from "./components/subscribeSection";
+import ProcessFaqSection from "./components/processFaqSection";
 
 export default function Home() {
   return (
@@ -15,6 +16,7 @@ export default function Home() {
         <WhatWeDo/>
         <StatsSection />
         <PortfolioSection />
+        <ProcessFaqSection />
         <TestimonialSection />
         <SubscribeSection />
       </main>

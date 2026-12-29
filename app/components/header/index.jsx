@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -31,11 +32,11 @@ export default function Header() {
   }, [menuOpen]);
 
   const links = [
-    ["Home", "#services"],
-    ["About", "#about"],
-    ["Services", "#services"],
-    ["Portfolio", "#portfolio"],
-    ["Process & FAQ", "#process-fAQ"],
+    ["Home", "/"],
+    ["About", "/about"],
+    ["Services", "/services"],
+    ["Portfolio", "/portfolio"],
+    ["Process & FAQ", "/process-faq"],
 
   ];
 
@@ -48,13 +49,13 @@ export default function Header() {
       }`}
     >
       <nav className="mx-auto flex h-[92px] container px-4 lg:px-12 2xl:px-22 items-center justify-between">
-        <a href="#" className="text-[19px] font-extrabold tracking-tight">
+        <Link href="/" className="text-[19px] font-extrabold tracking-tight">
           Design<span className="text-[#20B15A]">AGENCY</span>
-        </a>
+        </Link>
 
         <div className="hidden items-center gap-10 text-[13px] font-semibold lg:flex">
           {links.map(([label, href]) => (
-            <a
+            <Link
               key={label}
               href={href}
               className="transition-colors text-[17px] font-[500] hover:text-[#20B15A]"
@@ -66,15 +67,15 @@ export default function Header() {
               ) : (
                 label
               )}
-            </a>
+            </Link>
           ))}
       
-          <a
-            href="#contact"
+          <Link
+            href="/contact"
             className="rounded-2xl text-[17px] font-[500] bg-[#20B15A] px-5 py-3 text-white border border-[#20B15A] hover:bg-[#20B15A]/90 transition-colors"
           >
             Contact Us
-          </a>
+          </Link>
         </div>
 
         <button
@@ -115,7 +116,7 @@ export default function Header() {
         >
           <div className="mx-auto flex h-full w-full max-w-[1200px] flex-col gap-1">
             {links.map(([label, href], index) => (
-              <a
+              <Link
                 key={label}
                 href={href}
                 onClick={closeMenu}
@@ -123,15 +124,15 @@ export default function Header() {
                 className="animate-[menuLink_.35s_ease-out_both] rounded-xl px-4 py-3 text-[15px] font-semibold transition-colors hover:bg-[#D7F5DC]"
               >
                 {label}
-              </a>
+              </Link>
             ))}
-            <a
-              href="#contact"
+            <Link
+              href="/contact"
               onClick={closeMenu}
               className="mt-2 rounded-xl bg-[#20B15A] px-5 py-3 text-center text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(32,177,90,0.20)] transition-colors hover:bg-[#189B4E]"
             >
               Contact Us
-            </a>
+            </Link>
           </div>
         </div>
       )}
