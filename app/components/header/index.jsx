@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { defaultHeaderSettings } from "../../../lib/siteSettings";
 
-export default function Header() {
+export default function Header({ settings }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuClosing, setMenuClosing] = useState(false);
@@ -31,14 +32,11 @@ export default function Header() {
     };
   }, [menuOpen]);
 
-  const links = [
-    ["Home", "/"],
-    ["About", "/about"],
-    ["Services", "/services"],
-    ["Portfolio", "/portfolio"],
-    ["Process & FAQ", "/process-faq"],
-
-  ];
+  const header = {
+    ...defaultHeaderSettings,
+    ...settings,
+    navLinks: settings?.navLinks || defaultHeaderSettings.navLinks,
+  };
 
   return (
     <header
@@ -50,11 +48,11 @@ export default function Header() {
     >
       <nav className="mx-auto flex h-[92px] container px-4 lg:px-12 2xl:px-22 items-center justify-between">
         <Link href="/" className="text-[19px] font-extrabold tracking-tight">
-          Design<span className="text-[#20B15A]">AGENCY</span>
+          {header.brandName}<span className="text-[#20B15A]">{header.brandAccent}</span>
         </Link>
 
         <div className="hidden items-center gap-10 text-[13px] font-semibold lg:flex">
-          {links.map(([label, href]) => (
+          {header.navLinks.map(({ label, href }) => (
             <Link
               key={label}
               href={href}
@@ -71,10 +69,10 @@ export default function Header() {
           ))}
       
           <Link
-            href="/contact"
+            href={header.ctaHref}
             className="rounded-2xl text-[17px] font-[500] bg-[#20B15A] px-5 py-3 text-white border border-[#20B15A] hover:bg-[#20B15A]/90 transition-colors"
           >
-            Contact Us
+            {header.ctaText}
           </Link>
         </div>
 
@@ -115,7 +113,7 @@ export default function Header() {
           }}
         >
           <div className="mx-auto flex h-full w-full max-w-[1200px] flex-col gap-1">
-            {links.map(([label, href], index) => (
+            {header.navLinks.map(({ label, href }, index) => (
               <Link
                 key={label}
                 href={href}
@@ -127,11 +125,11 @@ export default function Header() {
               </Link>
             ))}
             <Link
-              href="/contact"
+              href={header.ctaHref}
               onClick={closeMenu}
               className="mt-2 rounded-xl bg-[#20B15A] px-5 py-3 text-center text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(32,177,90,0.20)] transition-colors hover:bg-[#189B4E]"
             >
-              Contact Us
+              {header.ctaText}
             </Link>
           </div>
         </div>

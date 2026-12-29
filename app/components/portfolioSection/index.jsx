@@ -1,3 +1,7 @@
+"use client";
+
+import { useSiteSetting } from "../../../lib/useSiteSetting";
+
 const projects = [
   {
     title: "Digital Marketing Agency Website",
@@ -22,19 +26,24 @@ const projects = [
 ];
 
 export default function PortfolioSection() {
+  const content = useSiteSetting("portfolio_content", {
+    eyebrow: "Our Portfolio",
+    heading: "We provide the Perfect Solution to your business growth",
+    projects,
+  });
+  const items = content.projects || projects;
   return (
     <section id="portfolio" className="bg-white py-12 sm:py-16 lg:py-18">
       <div className="mx-auto container px-4 lg:px-12 2xl:px-[88px]">
         <p className="text-[18px] font-medium uppercase text-[#20B15A] sm:text-[20px]">
-          Our Portfolio
+          {content.eyebrow}
         </p>
         <h2 className="mt-3 max-w-[620px] text-[26px] font-semibold leading-[1.25] sm:text-[32px] lg:text-[30px]">
-          We provide the Perfect Solution
-          <br className="hidden sm:block" /> to your business growth
+          {content.heading}
         </h2>
 
         <div className="mt-8 grid gap-x-8 gap-y-8 md:grid-cols-2 lg:mt-12 lg:gap-y-12">
-          {projects.map((project, index) => (
+          {items.map((project, index) => (
             <article
               key={`${project.title}-${index}`}
               className="group min-w-0"
@@ -50,9 +59,7 @@ export default function PortfolioSection() {
                 {project.title}
               </h3>
               <p className="mt-3 max-w-[520px] text-[13px] leading-6 text-black/70 sm:text-[15px]">
-                This is a website for a client who wants to achieve their goals
-                and meet their users&apos; needs. It is made with modern
-                technology and a clean, responsive interface.
+                {project.description}
               </p>
             </article>
           ))}

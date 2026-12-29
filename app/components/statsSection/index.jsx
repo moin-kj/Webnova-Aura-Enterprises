@@ -7,6 +7,7 @@ import {
   FiClipboard,
   FiUsers,
 } from "react-icons/fi";
+import { useSiteSetting } from "../../../lib/useSiteSetting";
 
 const stats = [
   {
@@ -37,8 +38,19 @@ const stats = [
 ];
 
 export default function StatsSection() {
+  const content = useSiteSetting("stats_content", { stats });
+  const iconMap = {
+    clipboard: FiClipboard,
+    users: FiUsers,
+    trending: FiTrendingUp,
+    calendar: FiCalendar,
+  };
+  const items = (content.stats || stats).map((stat) => ({
+    ...stat,
+    icon: typeof stat.icon === "string" ? iconMap[stat.icon] : stat.icon,
+  }));
   const sectionRef = useRef(null);
-  const [counts, setCounts] = useState(stats.map(() => 0));
+  const [counts, setCounts] = useState(items.map(() => 0));
   const [started, setStarted] = useState(false);
 
   useEffect(() => {
@@ -71,7 +83,7 @@ export default function StatsSection() {
       const eased = 1 - Math.pow(1 - progress, 3);
 
       setCounts(
-        stats.map((stat) => Math.round(stat.value * eased))
+        items.map((stat) => Math.round(stat.value * eased))
       );
 
       if (progress < 1) frameId = requestAnimationFrame(animate);
@@ -89,7 +101,7 @@ export default function StatsSection() {
     >
       <div className="mx-auto container px-4 lg:px-12 2xl:px-[88px]">
         <div className="grid grid-cols-1 overflow-hidden rounded-2xl bg-white shadow-[0_16px_50px_rgba(0,0,0,0.04)] sm:grid-cols-2 lg:grid-cols-4">
-          {stats.map((stat, index) => {
+          {items.map((stat, index) => {
             const Icon = stat.icon;
 
             return (

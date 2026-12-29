@@ -1,5 +1,8 @@
+"use client";
+
 import React from "react";
 import { FiGlobe, FiShoppingCart, FiTool } from "react-icons/fi";
+import { useSiteSetting } from "../../../lib/useSiteSetting";
 
 const services = [
   {
@@ -20,20 +23,26 @@ const services = [
 ];
 
 const WhatWeDo = () => {
+  const content = useSiteSetting("services_content", {
+    eyebrow: "What We Do",
+    heading: "We provide the Perfect Solution to your business growth",
+    services,
+  });
+  const iconMap = { globe: FiGlobe, cart: FiShoppingCart, tool: FiTool };
+  const items = content.services || services;
   return (
     <section id="services" className="bg-white py-12 sm:py-16 lg:py-20">
       <div className="mx-auto container px-4 lg:px-12 2xl:px-[88px]">
         <p className="text-[18px] font-medium uppercase text-[#20B15A] sm:text-[20px]">
-          What We Do
+          {content.eyebrow}
         </p>
         <h2 className="mt-3 max-w-[620px] text-[26px] font-semibold leading-[1.25] sm:text-[32px] lg:text-[30px]">
-          We provide the Perfect Solution
-          <br className="hidden sm:block" /> to your business growth
+          {content.heading}
         </h2>
 
         <div className="mt-8 grid gap-8 md:grid-cols-2 lg:mt-12 lg:grid-cols-3 lg:gap-12">
-          {services.map((service, index) => {
-            const Icon = service.icon;
+          {items.map((service, index) => {
+            const Icon = typeof service.icon === "string" ? iconMap[service.icon] : service.icon;
 
             return (
               <article

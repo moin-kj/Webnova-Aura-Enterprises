@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { supabase } from "../../lib/supabase/client";
 import {
   FiBarChart2,
   FiBriefcase,
@@ -29,7 +31,14 @@ const navItems = [
 
 export default function AdminLayout({ children }) {
   const pathname = usePathname();
+  const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
+
+  const signOut = async () => {
+    await supabase.auth.signOut();
+    router.replace("/login");
+    router.refresh();
+  };
 
   return (
     <div className="min-h-screen bg-[#F4F7F5] text-[#111827] lg:flex">
@@ -75,7 +84,13 @@ export default function AdminLayout({ children }) {
 
         <div className="m-4 rounded-2xl border border-white/10 bg-white/[0.05] p-4">
           <p className="text-[12px] text-white/50">Signed in as</p>
-          <p className="mt-1 text-[14px] font-semibold">Agency Owner</p>
+          <button
+            type="button"
+            onClick={signOut}
+            className="mt-2 w-full rounded-lg border border-white/10 px-3 py-2 text-[13px] font-semibold text-white/80 hover:bg-white/10"
+          >
+            Sign out
+          </button>
         </div>
       </aside>
 

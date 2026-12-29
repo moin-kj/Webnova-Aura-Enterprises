@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { FiArrowUpRight, FiMail, FiEye, FiBriefcase } from "react-icons/fi";
+import SupabaseStatus from "./SupabaseStatus";
 
 const cards = [
   { label: "New Enquiries", value: "12", change: "+4 this week", icon: FiMail, color: "bg-[#DCFCE7]" },
@@ -35,6 +36,7 @@ export default function AdminDashboard() {
             <p className="mt-5 text-[12px] font-medium text-[#20B15A]">{change}</p>
           </article>
         ))}
+        <SupabaseStatus />
       </div>
 
       <div className="mt-6 grid gap-6 xl:grid-cols-[1.4fr_0.6fr]">

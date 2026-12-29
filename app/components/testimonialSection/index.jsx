@@ -5,6 +5,7 @@ import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { Navigation } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
+import { useSiteSetting } from "../../../lib/useSiteSetting";
 
 const testimonials = [
   {
@@ -43,6 +44,12 @@ const testimonials = [
 
 export default function TestimonialSection() {
   const swiperRef = useRef(null);
+  const content = useSiteSetting("testimonials_content", {
+    eyebrow: "Testimonials",
+    heading: "See What Our Customer Say About Us",
+    testimonials,
+  });
+  const items = content.testimonials || testimonials;
 
   return (
     <section className="bg-white py-12 sm:py-16 lg:py-18">
@@ -50,11 +57,10 @@ export default function TestimonialSection() {
         <div className="flex items-end justify-between gap-6">
           <div>
             <p className="text-[18px] font-medium uppercase text-[#20B15A] sm:text-[20px]">
-              Testimonials
+              {content.eyebrow}
             </p>
             <h2 className="mt-3 max-w-[520px] text-[26px] font-semibold leading-[1.25] sm:text-[32px] lg:text-[30px]">
-              See What Our Customer
-              <br className="hidden sm:block" /> Say About Us
+              {content.heading}
             </h2>
           </div>
 
@@ -95,7 +101,7 @@ export default function TestimonialSection() {
           }}
           className="mt-8 sm:mt-10 lg:mt-14"
         >
-          {testimonials.map((testimonial) => (
+          {items.map((testimonial) => (
             <SwiperSlide key={testimonial.name} className="p-1">
               <article className="flex min-h-[280px] flex-col justify-between rounded-[24px] border border-black/[0.04] px-7 py-8 shadow-sm sm:min-h-[300px] sm:px-10 sm:py-10">
                 <p className="max-w-[380px] text-[17px] leading-7 sm:text-[18px]">

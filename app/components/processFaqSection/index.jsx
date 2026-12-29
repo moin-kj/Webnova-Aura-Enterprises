@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { FiChevronDown, FiGlobe, FiPenTool, FiSend } from "react-icons/fi";
+import { useSiteSetting } from "../../../lib/useSiteSetting";
 
 const processSteps = [
   {
@@ -41,6 +42,17 @@ const faqs = [
 
 export default function ProcessFaqSection() {
   const [openFaq, setOpenFaq] = useState(0);
+  const content = useSiteSetting("process_content", {
+    processEyebrow: "Our Process",
+    processHeading: "A simple process built for better results",
+    faqEyebrow: "FAQ",
+    faqHeading: "Frequently asked questions",
+    steps: processSteps.map(({ title, text }) => ({ title, text })),
+    faqs,
+  });
+  const steps = content.steps || processSteps;
+  const questions = content.faqs || faqs;
+  const stepIcons = [FiGlobe, FiPenTool, FiSend];
 
   return (
     <section
@@ -51,15 +63,15 @@ export default function ProcessFaqSection() {
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
             <p className="text-[18px] font-medium uppercase text-[#20B15A]">
-              Our Process
+              {content.processEyebrow}
             </p>
             <h2 className="mt-3 max-w-[520px] text-[26px] font-semibold leading-[1.25] sm:text-[32px] lg:text-[30px]">
-              A simple process built for better results
+              {content.processHeading}
             </h2>
 
             <div className="mt-8 grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
-              {processSteps.map((step, index) => {
-                const Icon = step.icon;
+              {steps.map((step, index) => {
+                const Icon = step.icon ? processSteps[index]?.icon : stepIcons[index] || FiGlobe;
 
                 return (
                   <article
@@ -88,14 +100,14 @@ export default function ProcessFaqSection() {
 
           <div>
             <p className="text-[18px] font-medium uppercase text-[#20B15A] sm:text-[20px]">
-              FAQ
+              {content.faqEyebrow}
             </p>
             <h2 className="mt-3 text-[26px] font-semibold leading-[1.25] sm:text-[32px] lg:text-[30px]">
-              Frequently asked questions
+              {content.faqHeading}
             </h2>
 
             <div className="mt-8 space-y-3">
-              {faqs.map((faq, index) => {
+              {questions.map((faq, index) => {
                 const isOpen = openFaq === index;
 
                 return (
