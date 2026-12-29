@@ -16,7 +16,8 @@ export default function SubscribeSection() {
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    setMessage(`Thank you! Updates will be sent to ${email}`);
+    setMessage("Thank you! You have been subscribed successfully.");
+    setEmail("");
   };
 
   return (

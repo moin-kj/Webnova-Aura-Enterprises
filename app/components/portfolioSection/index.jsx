@@ -1,6 +1,8 @@
 "use client";
 
 import { useSiteSetting } from "../../../lib/useSiteSetting";
+import { useEffect, useState } from "react";
+import { supabase } from "../../../lib/supabase/client";
 
 const projects = [
   {
@@ -26,12 +28,34 @@ const projects = [
 ];
 
 export default function PortfolioSection() {
+  const [databaseProjects, setDatabaseProjects] = useState(null);
   const content = useSiteSetting("portfolio_content", {
     eyebrow: "Our Portfolio",
     heading: "We provide the Perfect Solution to your business growth",
     projects,
   });
-  const items = content.projects || projects;
+  useEffect(() => {
+    const loadProjects = async () => {
+      const { data } = await supabase
+        .from("portfolio")
+        .select("title,description,image_url,demo_label")
+        .eq("active", true)
+        .order("sort_order", { ascending: true });
+      if (data) {
+        setDatabaseProjects(
+          data.map((project) => ({
+            title: project.title,
+            description: project.description,
+            image: project.image_url,
+            demoLabel: project.demo_label,
+          }))
+        );
+      }
+    };
+    loadProjects();
+  }, []);
+
+  const items = databaseProjects || content.projects || projects;
   return (
     <section id="portfolio" className="bg-white py-12 sm:py-16 lg:py-18">
       <div className="mx-auto container px-4 lg:px-12 2xl:px-[88px]">
@@ -48,6 +72,11 @@ export default function PortfolioSection() {
               key={`${project.title}-${index}`}
               className="group min-w-0"
             >
+              {project.demoLabel && (
+                <p className="mt-4 text-[11px] font-bold uppercase text-[#20B15A]">
+                  {project.demoLabel}
+                </p>
+              )}
               <div className="h-[230px] overflow-hidden rounded-t-[24px] bg-white sm:h-[280px] lg:h-[330px]">
                 <img
                   src={project.image}

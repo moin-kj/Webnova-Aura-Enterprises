@@ -3,6 +3,8 @@
 import React from "react";
 import { FiGlobe, FiShoppingCart, FiTool } from "react-icons/fi";
 import { useSiteSetting } from "../../../lib/useSiteSetting";
+import { useEffect, useState } from "react";
+import { supabase } from "../../../lib/supabase/client";
 
 const services = [
   {
@@ -23,13 +25,27 @@ const services = [
 ];
 
 const WhatWeDo = () => {
+  const [databaseServices, setDatabaseServices] = useState(null);
   const content = useSiteSetting("services_content", {
     eyebrow: "What We Do",
     heading: "We provide the Perfect Solution to your business growth",
     services,
   });
   const iconMap = { globe: FiGlobe, cart: FiShoppingCart, tool: FiTool };
-  const items = content.services || services;
+
+  useEffect(() => {
+    const loadServices = async () => {
+      const { data } = await supabase
+        .from("services")
+        .select("title,description,icon")
+        .eq("active", true)
+        .order("sort_order", { ascending: true });
+      if (data) setDatabaseServices(data);
+    };
+    loadServices();
+  }, []);
+
+  const items = databaseServices || content.services || services;
   return (
     <section id="services" className="bg-white py-12 sm:py-16 lg:py-20">
       <div className="mx-auto container px-4 lg:px-12 2xl:px-[88px]">
