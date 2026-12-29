@@ -3,10 +3,9 @@ import StatsSection from "../components/statsSection";
 import PortfolioSection from "../components/portfolioSection";
 import SubscribeSection from "../components/subscribeSection";
 import DynamicPageHero from "../components/dynamicPageHero";
+import { buildMetadata } from "../../lib/buildMetadata";
 
-export const metadata = {
-  title: "Services | Design Agency",
-};
+export const metadata = await buildMetadata("services");
 
 export default function ServicesPage() {
   return (

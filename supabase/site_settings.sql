@@ -196,5 +196,14 @@ values
       {"title":"Demo website","body":"This website is a demonstration for Webnova Aura Enterprises. Contact details and portfolio concepts may be fictional."},
       {"title":"Use of services","body":"Website visitors should not treat demo content as real client work, credentials or a live commercial offer."}
     ]
+  }'::jsonb),
+  ('logo_swiper', '{
+    "items":[
+      {"name":"monday","logoUrl":"","accent":"#FF3D57"},
+      {"name":"Notion","logoUrl":"","accent":"#000000"},
+      {"name":"slack","logoUrl":"","accent":"#36C5F0"},
+      {"name":"Dropbox","logoUrl":"","accent":"#0061FF"},
+      {"name":"Adobe","logoUrl":"","accent":"#FA0F00"}
+    ]
   }'::jsonb)
 on conflict (key) do nothing;

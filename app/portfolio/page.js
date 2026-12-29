@@ -3,10 +3,9 @@ import StatsSection from "../components/statsSection";
 import TestimonialSection from "../components/testimonialSection";
 import SubscribeSection from "../components/subscribeSection";
 import DynamicPageHero from "../components/dynamicPageHero";
+import { buildMetadata } from "../../lib/buildMetadata";
 
-export const metadata = {
-  title: "Portfolio | Design Agency",
-};
+export const metadata = await buildMetadata("portfolio");
 
 export default function PortfolioPage() {
   return (

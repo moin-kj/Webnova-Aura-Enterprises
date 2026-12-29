@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Autoplay, FreeMode } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
+import { useSiteSetting } from "../../../lib/useSiteSetting";
 
 const companies = [
   {
@@ -64,6 +65,15 @@ const companies = [
 
 export default function LogoSwiper() {
   const [mounted, setMounted] = useState(false);
+  const logoSetting = useSiteSetting("logo_swiper", {
+    items: [
+      { name: "monday", logoUrl: "", accent: "#FF3D57" },
+      { name: "Notion", logoUrl: "", accent: "#000000" },
+      { name: "slack", logoUrl: "", accent: "#36C5F0" },
+      { name: "Dropbox", logoUrl: "", accent: "#0061FF" },
+      { name: "Adobe", logoUrl: "", accent: "#FA0F00" },
+    ],
+  });
 
   useEffect(() => setMounted(true), []);
 
@@ -90,11 +100,22 @@ export default function LogoSwiper() {
       }}
       className="mx-auto"
     >
-      {companies.map((company) => (
-        <SwiperSlide key={company.name}>
+      {(logoSetting.items || []).map((company, index) => (
+        <SwiperSlide key={`${company.name}-${index}`}>
           <div className="flex h-16 items-center justify-center text-xl font-bold text-black/80 sm:text-2xl">
-            {company.mark}
-            {company.name === "Google" ? null : <span>{company.name}</span>}
+            {company.logoUrl ? (
+              <img
+                src={company.logoUrl}
+                alt={company.name}
+                className="mr-3 h-8 w-auto max-w-[70px] object-contain"
+              />
+            ) : (
+              <span
+                className="mr-2 h-7 w-7 rounded-lg"
+                style={{ backgroundColor: company.accent || "#20B15A" }}
+              />
+            )}
+            <span>{company.name}</span>
           </div>
         </SwiperSlide>
       ))}

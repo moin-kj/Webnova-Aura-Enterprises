@@ -13,6 +13,7 @@ const sections = [
   ["testimonials_content", "Testimonials"],
   ["subscribe_content", "Subscribe"],
   ["process_content", "Process & FAQ"],
+  ["logo_swiper", "Logo Slider"],
   ["contact_content", "Contact Us"],
   ["about_page_content", "About Page"],
   ["services_page_content", "Services Page"],
