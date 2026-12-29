@@ -13,6 +13,13 @@ const sections = [
   ["testimonials_content", "Testimonials"],
   ["subscribe_content", "Subscribe"],
   ["process_content", "Process & FAQ"],
+  ["contact_content", "Contact Us"],
+  ["about_page_content", "About Page"],
+  ["services_page_content", "Services Page"],
+  ["portfolio_page_content", "Portfolio Page"],
+  ["process_page_content", "Process Page"],
+  ["privacy_content", "Privacy Policy"],
+  ["terms_content", "Terms of Service"],
 ];
 
 const labels = {

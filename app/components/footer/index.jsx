@@ -6,6 +6,7 @@ import {
   FaXTwitter,
 } from "react-icons/fa6";
 import { defaultFooterSettings } from "../../../lib/siteSettings";
+import Link from "next/link";
 
 export default function Footer({ settings }) {
   const footer = {
@@ -61,13 +62,13 @@ export default function Footer({ settings }) {
             <ul className="mt-6 space-y-4">
               {footer.quickLinks.map((link) => (
                 <li key={link.label}>
-                  <a
+                  <Link
                     href={link.href}
                     className="group flex w-fit items-center gap-2 text-[15px] font-medium transition-all duration-300 hover:translate-x-1"
                   >
                     {link.label}
                     <FiArrowUpRight className="opacity-0 transition-opacity group-hover:opacity-100" />
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -76,13 +77,13 @@ export default function Footer({ settings }) {
           <div>
             <h3 className="text-[18px] font-bold">Contact</h3>
             <div className="mt-6 space-y-5 text-[15px]">
-              <a
+              <Link
                 href={`mailto:${footer.email}`}
                 className="flex items-start gap-3 transition-opacity hover:opacity-70"
               >
                 <FiMail className="mt-1 shrink-0 text-[20px]" />
                 <span>{footer.email}</span>
-              </a>
+              </Link>
               <address className="flex items-start gap-3 not-italic">
                 <FiMapPin className="mt-1 shrink-0 text-[20px]" />
                 <span className="whitespace-pre-line">
@@ -96,8 +97,12 @@ export default function Footer({ settings }) {
         <div className="mt-14 flex flex-col gap-4 border-t border-black/15 pt-7 text-[13px] sm:flex-row sm:items-center sm:justify-between">
           <p>{footer.copyright}</p>
           <div className="flex gap-6">
-            <a href="#" className="transition-opacity hover:opacity-60">Privacy Policy</a>
-            <a href="#" className="transition-opacity hover:opacity-60">Terms of Service</a>
+            <Link href="/privacy-policy" className="transition-opacity hover:opacity-60">
+              Privacy Policy
+            </Link>
+            <Link href="/terms-of-service" className="transition-opacity hover:opacity-60">
+              Terms of Service
+            </Link>
           </div>
         </div>
       </div>

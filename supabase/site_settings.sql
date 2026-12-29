@@ -148,5 +148,53 @@ values
       {"question":"How long does a project take?","answer":"Most projects take between two and six weeks, depending on the size, features and available content."},
       {"question":"Do you provide ongoing support?","answer":"Yes. We offer maintenance, updates, backups and ongoing improvements after launch."}
     ]
+  }'::jsonb),
+  ('contact_content', '{
+    "eyebrow":"Contact Us",
+    "heading":"Let''s build something great together",
+    "description":"Tell us about your project, idea or challenge. Our team will get back to you as soon as possible.",
+    "getInTouchHeading":"Get in touch",
+    "getInTouchDescription":"Use the form or contact us directly through one of the options below.",
+    "email":"demo@example.com",
+    "phone":"+92 300 0000000 (DEMO)",
+    "location":"Sample location - Pakistan (DEMO)"
+  }'::jsonb),
+  ('about_page_content', '{
+    "eyebrow":"About Us",
+    "heading":"Strategy, design and development for growing businesses",
+    "description":"Learn how Webnova Aura Enterprises approaches practical, accessible digital projects."
+  }'::jsonb),
+  ('services_page_content', '{
+    "eyebrow":"Our Services",
+    "heading":"Digital services built for growth",
+    "description":"Explore our website, e-commerce and maintenance services."
+  }'::jsonb),
+  ('portfolio_page_content', '{
+    "eyebrow":"Our Portfolio",
+    "heading":"Explore fictional agency concepts",
+    "description":"Selected demonstration concepts clearly identified as not being real client projects."
+  }'::jsonb),
+  ('process_page_content', '{
+    "eyebrow":"Process & FAQ",
+    "heading":"A clear, practical way to work together",
+    "description":"Learn how projects move from discovery to launch and find answers to common questions."
+  }'::jsonb),
+  ('privacy_content', '{
+    "eyebrow":"Legal",
+    "heading":"Privacy Policy",
+    "updated":"Demo privacy policy",
+    "sections":[
+      {"title":"Information collected","body":"This demo website may collect the name, email, phone number and message submitted through the contact form."},
+      {"title":"How information is used","body":"Submitted information is used for demonstration and is visible only to authorized dashboard users."}
+    ]
+  }'::jsonb),
+  ('terms_content', '{
+    "eyebrow":"Legal",
+    "heading":"Terms of Service",
+    "updated":"Demo terms",
+    "sections":[
+      {"title":"Demo website","body":"This website is a demonstration for Webnova Aura Enterprises. Contact details and portfolio concepts may be fictional."},
+      {"title":"Use of services","body":"Website visitors should not treat demo content as real client work, credentials or a live commercial offer."}
+    ]
   }'::jsonb)
 on conflict (key) do nothing;
