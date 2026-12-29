@@ -10,6 +10,8 @@ export default function UsersPage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [role, setRole] = useState("admin");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
@@ -30,26 +32,29 @@ export default function UsersPage() {
     setSuccess("");
 
     const normalizedEmail = email.trim().toLowerCase();
-    const { error: insertError } = await supabase
-      .from("admin_users")
-      .insert({ name: name.trim(), email: normalizedEmail, role, active: true });
-
-    if (insertError) {
-      setError(insertError.message);
+    if (password.length < 8) {
+      setError("Password must contain at least 8 characters.");
+      return;
+    }
+    if (password !== confirmPassword) {
+      setError("Passwords do not match.");
       return;
     }
 
-    const { error: inviteError } = await supabase.auth.signInWithOtp({
-      email: normalizedEmail,
-      options: {
-        emailRedirectTo: `${window.location.origin}/auth/callback`,
-      },
+    const response = await fetch("/api/admin/users", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: name.trim(),
+        email: normalizedEmail,
+        password,
+        role,
+      }),
     });
+    const result = await response.json();
 
-    if (inviteError) {
-      setError(
-        `The admin was allowlisted, but the invitation could not be sent: ${inviteError.message}`
-      );
+    if (!response.ok) {
+      setError(result.error || "Unable to create admin user.");
       return;
     }
 
@@ -59,20 +64,25 @@ export default function UsersPage() {
     ]);
     setName("");
     setEmail("");
+    setPassword("");
+    setConfirmPassword("");
     setShowForm(false);
-    setSuccess(`Admin added and invitation link sent to ${normalizedEmail}.`);
+    setSuccess(`Admin created. ${normalizedEmail} can now sign in with the password.`);
   };
 
   const removeUser = async (userEmail) => {
     if (userEmail === "moinkj33@gmail.com") return;
+    setError("");
 
-    const { error: deleteError } = await supabase
-      .from("admin_users")
-      .delete()
-      .eq("email", userEmail);
+    const response = await fetch("/api/admin/users", {
+      method: "DELETE",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: userEmail }),
+    });
+    const result = await response.json();
 
-    if (deleteError) {
-      setError(deleteError.message);
+    if (!response.ok) {
+      setError(result.error || "Unable to remove admin user.");
       return;
     }
 
@@ -95,7 +105,7 @@ export default function UsersPage() {
       </div>
 
       {showForm && (
-        <form onSubmit={addUser} className="mt-6 grid gap-4 rounded-2xl border border-black/[0.05] bg-white p-5 sm:grid-cols-[1fr_1fr_180px_auto] sm:items-end">
+        <form onSubmit={addUser} className="mt-6 grid gap-4 rounded-2xl border border-black/[0.05] bg-white p-5 sm:grid-cols-2 lg:grid-cols-4 sm:items-end">
           <label className="text-[13px] font-semibold">
             Name
             <input required value={name} onChange={(event) => setName(event.target.value)} className="mt-2 h-[46px] w-full rounded-xl border border-black/10 px-4 font-normal outline-none focus:border-[#20B15A]" />
@@ -111,7 +121,33 @@ export default function UsersPage() {
               <option value="owner">Owner</option>
             </select>
           </label>
-          <button type="submit" className="h-[46px] rounded-xl bg-[#20B15A] px-5 text-[13px] font-semibold text-white">Save</button>
+          <label className="text-[13px] font-semibold">
+            Password
+            <input
+              required
+              type="password"
+              minLength={8}
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              placeholder="Minimum 8 characters"
+              autoComplete="new-password"
+              className="mt-2 h-[46px] w-full rounded-xl border border-black/10 px-4 font-normal outline-none focus:border-[#20B15A]"
+            />
+          </label>
+          <label className="text-[13px] font-semibold">
+            Confirm Password
+            <input
+              required
+              type="password"
+              minLength={8}
+              value={confirmPassword}
+              onChange={(event) => setConfirmPassword(event.target.value)}
+              placeholder="Repeat password"
+              autoComplete="new-password"
+              className="mt-2 h-[46px] w-full rounded-xl border border-black/10 px-4 font-normal outline-none focus:border-[#20B15A]"
+            />
+          </label>
+          <button type="submit" className="h-[46px] rounded-xl bg-[#20B15A] px-5 text-[13px] font-semibold text-white sm:col-start-4">Create User</button>
         </form>
       )}
 
