@@ -49,7 +49,7 @@ export default function AdminLayout({ children }) {
       >
         <div className="flex h-[92px] items-center justify-between border-b border-white/10 px-6">
           <Link href="/admin" className="text-[19px] font-extrabold">
-            Design<span className="text-[#20B15A]">AGENCY</span>
+            Webnova<span className="text-[#20B15A]">Aura</span>
           </Link>
           <button
             type="button"
