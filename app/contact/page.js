@@ -26,23 +26,32 @@ export default function ContactPage() {
     setError("");
     setSubmitting(true);
 
-    const form = new FormData(event.currentTarget);
-    const { error: insertError } = await supabase.from("enquiries").insert({
-      name: form.get("name"),
-      email: form.get("email"),
-      phone: form.get("phone") || null,
-      message: form.get("message"),
-      status: "New",
-    });
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
 
-    setSubmitting(false);
-    if (insertError) {
-      setError(insertError.message);
-      return;
+    try {
+      const { error: insertError } = await supabase.from("enquiries").insert({
+        name: form.get("name"),
+        email: form.get("email"),
+        phone: form.get("phone") || null,
+        message: form.get("message"),
+        status: "New",
+      });
+
+      if (insertError) {
+        setError(insertError.message);
+        return;
+      }
+
+      formElement.reset();
+      setSubmitted(true);
+    } catch (submissionError) {
+      setError(
+        submissionError?.message || "Unable to send your message. Please try again."
+      );
+    } finally {
+      setSubmitting(false);
     }
-
-    setSubmitted(true);
-    event.currentTarget.reset();
   };
 
   return (
@@ -158,6 +167,7 @@ export default function ContactPage() {
 
             <button
               type="submit"
+              disabled={submitting}
               className="mt-6 h-[54px] w-full rounded-xl bg-[#20B15A] px-6 text-[16px] font-semibold text-white shadow-[0_10px_24px_rgba(32,177,90,0.18)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#189B4E] sm:w-auto"
             >
               {submitting ? "Sending..." : "Send Message"}
